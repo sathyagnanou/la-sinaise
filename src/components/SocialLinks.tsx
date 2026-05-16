@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Home, Calendar } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 
 export function SocialLinks() {
 
