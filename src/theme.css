@@ -1,0 +1,90 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #F7F6F2;
+  --foreground: #1F3A1F;
+  --card: #ffffff;
+  --card-foreground: #1F3A1F;
+  --popover: #ffffff;
+  --popover-foreground: #1F3A1F;
+  --primary: #1F3A1F;
+  --primary-foreground: #F7F6F2;
+  --secondary: #69B53F;
+  --secondary-foreground: #F7F6F2;
+  --muted: #EAEAEA;
+  --muted-foreground: #8FAE7B;
+  --accent: #8FAE7B;
+  --accent-foreground: #1F3A1F;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(31, 58, 31, 0.1);
+  --input: transparent;
+  --input-background: #ffffff;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #8FAE7B;
+  --radius: 1rem;
+
+  --forest-green: #1F3A1F;
+  --leaf-green: #69B53F;
+  --sage-green: #8FAE7B;
+  --warm-white: #F7F6F2;
+  --stone-gray: #EAEAEA;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: var(--font-size);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  h1 { font-size: 2rem; font-weight: 500; line-height: 1.5; }
+  h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.5; }
+  h3 { font-size: 1.25rem; font-weight: 500; line-height: 1.5; }
+  h4 { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+  label { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+  button { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+  input { font-size: 1rem; font-weight: 400; line-height: 1.5; }
+}
