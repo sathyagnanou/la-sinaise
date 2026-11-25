@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Waves, Wifi, UtensilsCrossed, Car, Snowflake } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import photo14 from '../assets/photo14.jpeg';
 
 export function Hero() {
   return (
@@ -8,7 +9,7 @@ export function Hero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1757439402214-2311405d70bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHw5fHxvdXRkb29yJTIwcG9vbCUyMHRlcnJhY2UlMjBnYXJkZW4lMjBsdXh1cnl8ZW58MXx8fHwxNzc4NjYwNjU3fDA&ixlib=rb-4.1.0&q=80&w=1080"
+          src={photo14}
           alt="La Sinaise luxury villa with pool"
           className="w-full h-full object-cover"
         />

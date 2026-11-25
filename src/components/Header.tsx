@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import logo from '../assets/logo.jpg';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -38,30 +39,11 @@ export function Header() {
             transition={{ duration: 0.5 }}
             className="flex items-center gap-3"
           >
-            <div className="relative">
-              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 8L32 18V20H8V18L20 8Z" fill="#1F3A1F" />
-                <path
-                  d="M8 24C10 22 12 22 14 24C16 26 18 26 20 24C22 22 24 22 26 24C28 26 30 26 32 24V28C30 30 28 30 26 28C24 26 22 26 20 28C18 30 16 30 14 28C12 26 10 26 8 28V24Z"
-                  fill="#69B53F"
-                />
-                <path
-                  d="M8 30C10 28 12 28 14 30C16 32 18 32 20 30C22 28 24 28 26 30C28 32 30 32 32 30V34C30 36 28 36 26 34C24 32 22 32 20 34C18 36 16 36 14 34C12 32 10 32 8 34V30Z"
-                  fill="#8FAE7B"
-                  opacity="0.7"
-                />
-              </svg>
-            </div>
-            <div>
-              <h1
-                className={`text-2xl tracking-tight transition-colors ${
-                  isScrolled ? 'text-[#1F3A1F]' : 'text-white'
-                }`}
-                style={{ fontFamily: "'Playfair Display', serif" }}
-              >
-                La Sinaise
-              </h1>
-            </div>
+            <img
+              src={logo}
+              alt="Gîte La Sinaise – Châteaumeillant"
+              className="h-16 w-auto rounded-md bg-white p-1"
+            />
           </motion.a>
 
           {/* Desktop Navigation */}
