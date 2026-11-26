@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
-import { Calendar } from 'lucide-react';
+import { Calendar, Mail, Phone, MapPin } from 'lucide-react';
+import { SectionHeading } from './SectionHeading';
 
 export function SocialLinks() {
 
@@ -16,27 +17,58 @@ const FacebookIcon = () => (
 );
 
 const platforms = [
-  { name: 'Booking.com', icon: Calendar, color: 'from-[#003580] to-[#0071c2]', url: 'https://www.booking.com/hotel/fr/la-sinaise.fr.html?aid=311089&label=la-sinaise-_EPpR6FxHVtlvbCs1PV1PwS761297144797%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2469640465919%3Alp9196488%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBV7ahOy8HtCLg&sid=67131db3e28f07b36211e31569f3f7ff&dest_id=-1419088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1778929251&srpvid=17e24c302ca60352&type=total&ucfs=1&', description: 'Réservez directement sur Booking.com' },
-  { name: 'Instagram', icon: InstagramIcon, color: 'from-[#833AB4] via-[#FD1D1D] to-[#F77737]', url: 'https://www.instagram.com/la.sinaise/', description: 'Suivez notre parcours' },
-  { name: 'Facebook', icon: FacebookIcon, color: 'from-[#1877F2] to-[#0C63D4]', url: 'https://www.facebook.com/people/La-sinaise/61568416358130/', description: 'Rejoignez notre communauté' },
+  { name: 'Booking.com', icon: Calendar, color: 'from-[#003580] to-[#0071c2]', url: 'https://www.booking.com/hotel/fr/la-sinaise.fr.html?aid=311089&label=la-sinaise-_EPpR6FxHVtlvbCs1PV1PwS761297144797%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2469640465919%3Alp9196488%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBV7ahOy8HtCLg&sid=67131db3e28f07b36211e31569f3f7ff&dest_id=-1419088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1778929251&srpvid=17e24c302ca60352&type=total&ucfs=1&', description: 'Réservez votre séjour.' },
+  { name: 'Instagram', icon: InstagramIcon, color: 'from-[#833AB4] via-[#FD1D1D] to-[#F77737]', url: 'https://www.instagram.com/la.sinaise/', description: 'Découvrez La Sinaise en images.' },
+  { name: 'Facebook', icon: FacebookIcon, color: 'from-[#1877F2] to-[#0C63D4]', url: 'https://www.facebook.com/people/La-sinaise/61568416358130/', description: 'Suivez nos actualités.' },
+];
+
+const contacts = [
+  { icon: Mail, label: 'Email', value: 'contact@lasinaise.fr', href: 'mailto:contact@lasinaise.fr', external: false },
+  { icon: Phone, label: 'Téléphone', value: '+33 (0) 1 23 45 67 89', href: 'tel:+33123456789', external: false },
+  {
+    icon: MapPin,
+    label: 'Adresse',
+    value: '8 Rue Bazannerie, 18370 Châteaumeillant, France',
+    href: 'https://www.google.com/maps/search/?api=1&query=8+Rue+Bazannerie+18370+Ch%C3%A2teaumeillant',
+    external: true,
+  },
 ];
 
   return (
-    <section id="accommodation" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-5xl sm:text-6xl text-[#1F3A1F] mb-6">Restez connectés</h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#69B53F] to-[#8FAE7B] mx-auto mb-8"></div>
-          <p className="text-lg text-[#1F3A1F]/70 max-w-2xl mx-auto">
-            Réservez votre séjour ou suivez-nous sur les réseaux sociaux pour découvrir les dernières nouveautés de La Sinaise.
+        <SectionHeading eyebrow="Contact et réservation" title="Réservez votre séjour">
+          <p className="text-[#1F3A1F]">Envie de découvrir La Sinaise ?</p>
+          <p>
+            Que ce soit pour des vacances en famille, un week-end entre amis, une célébration ou l'organisation d'un
+            stage, nous serons heureux de vous accueillir.
           </p>
-        </motion.div>
+          <p>Contactez-nous pour connaître les disponibilités et organiser votre séjour.</p>
+        </SectionHeading>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+          {contacts.map((contact, index) => (
+            <motion.a
+              key={contact.label}
+              href={contact.href}
+              target={contact.external ? '_blank' : undefined}
+              rel={contact.external ? 'noopener noreferrer' : undefined}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="flex flex-col items-center text-center p-8 rounded-3xl bg-[#F7F6F2] hover:bg-[#8FAE7B]/10 transition-colors"
+            >
+              <div className="w-14 h-14 rounded-full bg-[#69B53F]/10 flex items-center justify-center mb-4">
+                <contact.icon className="w-7 h-7 text-[#69B53F]" />
+              </div>
+              <div className="text-sm uppercase tracking-wider text-[#1F3A1F]/50 mb-1">{contact.label}</div>
+              <div className="text-[#1F3A1F]">{contact.value}</div>
+            </motion.a>
+          ))}
+        </div>
+
+        <h3 className="text-3xl text-[#1F3A1F] text-center mb-10">Retrouvez-nous également sur les réseaux sociaux</h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {platforms.map((platform, index) => (

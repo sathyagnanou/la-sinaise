@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-[#1F3A1F] text-white py-16 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#1F3A1F] text-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-12 mb-12">
           {/* Logo & Description */}
@@ -22,7 +22,7 @@ export function Footer() {
               <div className="w-4 h-1 bg-[#8FAE7B]/50 rounded-full"></div>
             </div>
             <p className="text-white/70 leading-relaxed">
-            Votre refuge de luxe au cœur de la campagne française. Découvrez la nature, le confort et la sérénité.
+              La Sinaise, le plaisir de se retrouver, de partager et de découvrir le Berry autrement.
             </p>
           </motion.div>
 
@@ -45,7 +45,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#69B53F] flex-shrink-0 mt-0.5" />
-                <span className="text-white/70">8 Rue Bazannerie, 18370 Châteaumeillant</span>
+                <span className="text-white/70">8 Rue Bazannerie, 18370 Châteaumeillant, France</span>
               </li>
             </ul>
           </motion.div>
@@ -57,7 +57,7 @@ export function Footer() {
             transition={{ duration: 0.5, delay: 0.3 }}
             viewport={{ once: true }}
           >
-            <h4 className="text-xl mb-6">Follow Us</h4>
+            <h4 className="text-xl mb-6">Suivez-nous</h4>
             <div className="flex gap-4">
                 <a href="https://www.instagram.com/la.sinaise/" target="_blank" rel="noopener noreferrer"
                 className="w-12 h-12 rounded-full bg-white/10 hover:bg-[#69B53F] flex items-center justify-center transition-all hover:scale-110">

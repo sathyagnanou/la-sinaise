@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import Masonry from 'react-responsive-masonry';
+import { SectionHeading } from './SectionHeading';
 
 // 👇 Import each of your images here (rename to match your actual filenames)
 import photo1 from '../assets/photo1.jpg';
@@ -36,18 +37,12 @@ export function Gallery() {
   return (
     <section id="gallery" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#F7F6F2]">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-5xl sm:text-6xl text-[#1F3A1F] mb-6">
-            Découvrez La Sinaise
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#69B53F] to-[#8FAE7B] mx-auto"></div>
-        </motion.div>
+        <SectionHeading eyebrow="Galerie photo" title="Découvrez La Sinaise en images">
+          <p>
+            Retrouvez toutes les photos du gîte, de ses chambres, de ses équipements et de son environnement pour
+            préparer votre prochain séjour.
+          </p>
+        </SectionHeading>
 
         <Masonry columnsCount={3} gutter="16px">
           {images.map((image, index) => (

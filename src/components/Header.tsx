@@ -16,11 +16,13 @@ export function Header() {
   }, []);
 
   const navLinks = [
-    { name: 'À propos', href: '#about' },
-    { name: 'Galerie', href: '#gallery' },
-    { name: 'Hébergement', href: '#accommodation' },
-    { name: 'Équipements', href: '#amenities' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Accueil', href: '#about', description: 'Présentation et photos' },
+    { name: 'Le gîte', href: '#gite', description: 'Chambres, capacité et équipements' },
+    { name: 'Loisirs & événements', href: '#loisirs', description: 'Billard, baby-foot, karaoké, pétanque, fêtes' },
+    { name: 'Stages & ateliers', href: '#stages', description: 'Yoga, méditation, peinture, écriture, mixologie' },
+    { name: 'Découvrir le Berry', href: '#berry', description: 'Vignobles, gastronomie, patrimoine, randonnées' },
+    { name: 'Galerie photos', href: '#gallery', description: 'Photos du gîte et de la région' },
+    { name: 'Contact', href: '#contact', description: 'Booking.com et contact direct' },
   ];
 
   return (
@@ -47,7 +49,7 @@ export function Header() {
           </motion.a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-6">
             {navLinks.map((link, index) => (
               <motion.a
                 key={link.name}
@@ -55,7 +57,8 @@ export function Header() {
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`transition-colors hover:text-[#69B53F] ${
+                title={link.description}
+                className={`text-[15px] whitespace-nowrap transition-colors hover:text-[#69B53F] ${
                   isScrolled ? 'text-[#1F3A1F]' : 'text-white'
                 }`}
               >
@@ -69,7 +72,7 @@ export function Header() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.5 }}
-              className="px-6 py-2 bg-[#69B53F] text-white rounded-full hover:bg-[#1F3A1F] transition-colors"
+              className="px-5 py-2 whitespace-nowrap bg-[#69B53F] text-white rounded-full hover:bg-[#1F3A1F] transition-colors"
             >
               Réserver maintenant
             </motion.a>
@@ -78,7 +81,7 @@ export function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`md:hidden p-2 transition-colors ${
+            className={`xl:hidden p-2 transition-colors ${
               isScrolled ? 'text-[#1F3A1F]' : 'text-white'
             }`}
           >
@@ -93,7 +96,7 @@ export function Header() {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="md:hidden bg-white border-t border-[#EAEAEA]"
+          className="xl:hidden bg-white border-t border-[#EAEAEA] max-h-[calc(100vh-5rem)] overflow-y-auto"
         >
           <div className="px-4 py-6 space-y-4">
             {navLinks.map((link) => (
@@ -103,7 +106,8 @@ export function Header() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block text-[#1F3A1F] hover:text-[#69B53F] transition-colors"
               >
-                {link.name}
+                <span className="block">{link.name}</span>
+                <span className="block text-sm text-[#1F3A1F]/50">{link.description}</span>
               </a>
             ))}
             <a

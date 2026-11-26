@@ -10,7 +10,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <ImageWithFallback
           src={photo14}
-          alt="La Sinaise luxury villa with pool"
+          alt="Le gîte La Sinaise à Châteaumeillant"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#1F3A1F]/30 via-transparent to-[#1F3A1F]/50"></div>
@@ -24,8 +24,15 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.2 }}
           className="max-w-4xl"
         >
-          <p className="text-2xl sm:text-3xl lg:text-4xl text-white mb-12 max-w-2xl mx-auto leading-relaxed">
-            Une escapade de luxe à la campagne pouvant accueillir jusqu’à 15 voyageurs
+          <h1
+            className="text-5xl sm:text-6xl lg:text-7xl text-white mb-4 tracking-wide"
+            style={{ fontFamily: "'Playfair Display', serif" }}
+          >
+            LA SINAISE
+          </h1>
+          <p className="text-2xl sm:text-3xl text-white mb-4">Votre maison de campagne au cœur du Berry</p>
+          <p className="text-lg sm:text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">
+            Un lieu pour se retrouver, célébrer, partager et profiter de la douceur de vivre à la campagne.
           </p>
 
           {/* Booking Buttons */}
@@ -52,9 +59,9 @@ export function Hero() {
             {[
               { Icon: Waves, label: 'Piscine' },
               { Icon: Wifi, label: 'Wi-Fi' },
-              { Icon: UtensilsCrossed, label: 'BBQ' },
+              { Icon: UtensilsCrossed, label: 'Barbecue' },
               { Icon: Car, label: 'Parking' },
-              { Icon: Snowflake, label: 'A/C' },
+              { Icon: Snowflake, label: 'Climatisation' },
             ].map(({ Icon, label }) => (
               <div key={label} className="flex flex-col items-center gap-2 text-white">
                 <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
