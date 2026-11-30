@@ -24,15 +24,25 @@ const platforms = [
 ];
 
 const contacts = [
-  { icon: Mail, label: 'Email', value: 'contact@lasinaise.fr', href: 'mailto:contact@lasinaise.fr', external: false },
-  { icon: Phone, label: 'Téléphone', value: '06 59 57 72 47', href: 'tel:+33659577247', external: false },
-  { icon: Phone, label: 'Téléphone', value: '06 31 68 58 08', href: 'tel:+33631685808', external: false },
+  { icon: Mail, label: 'Email', links: [{ value: 'contact@lasinaise.fr', href: 'mailto:contact@lasinaise.fr' }] },
+  {
+    icon: Phone,
+    label: 'Téléphone',
+    links: [
+      { value: '06 59 57 72 47', href: 'tel:+33659577247' },
+      { value: '06 31 68 58 08', href: 'tel:+33631685808' },
+    ],
+  },
   {
     icon: MapPin,
     label: 'Adresse',
-    value: '8 Rue Bazannerie, 18370 Châteaumeillant, France',
-    href: 'https://www.google.com/maps/search/?api=1&query=8+Rue+Bazannerie+18370+Ch%C3%A2teaumeillant',
-    external: true,
+    links: [
+      {
+        value: '8 Rue Bazannerie, 18370 Châteaumeillant, France',
+        href: 'https://www.google.com/maps/search/?api=1&query=8+Rue+Bazannerie+18370+Ch%C3%A2teaumeillant',
+        external: true,
+      },
+    ],
   },
 ];
 
@@ -48,13 +58,10 @@ const contacts = [
           <p>Contactez-nous pour connaître les disponibilités et organiser votre séjour.</p>
         </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
           {contacts.map((contact, index) => (
-            <motion.a
+            <motion.div
               key={contact.label}
-              href={contact.href}
-              target={contact.external ? '_blank' : undefined}
-              rel={contact.external ? 'noopener noreferrer' : undefined}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -65,8 +72,18 @@ const contacts = [
                 <contact.icon className="w-7 h-7 text-[#69B53F]" />
               </div>
               <div className="text-sm uppercase tracking-wider text-[#1F3A1F]/50 mb-1">{contact.label}</div>
-              <div className="text-[#1F3A1F]">{contact.value}</div>
-            </motion.a>
+              {contact.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target={'external' in link ? '_blank' : undefined}
+                  rel={'external' in link ? 'noopener noreferrer' : undefined}
+                  className="text-[#1F3A1F] hover:text-[#69B53F] transition-colors"
+                >
+                  {link.value}
+                </a>
+              ))}
+            </motion.div>
           ))}
         </div>
 
