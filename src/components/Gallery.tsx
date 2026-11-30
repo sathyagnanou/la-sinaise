@@ -16,6 +16,10 @@ import photo10 from '../assets/photo10.jpg';
 import photo11 from '../assets/photo11.jpg';
 import photo12 from '../assets/photo12.jpg';
 import photo13 from '../assets/photo13.jpg';
+import photo15 from '../assets/photo15.jpg';
+import photo16 from '../assets/photo16.jpeg';
+import photo17 from '../assets/photo17.jpeg';
+import photo18 from '../assets/photo18.png';
 
 export function Gallery() {
   const images = [
@@ -32,6 +36,10 @@ export function Gallery() {
     { src: photo11, alt: 'La Sinaise' },
     { src: photo12, alt: 'La Sinaise' },
     { src: photo13, alt: 'La Sinaise' },
+    { src: photo15, alt: 'La Sinaise' },
+    { src: photo16, alt: 'La Sinaise' },
+    { src: photo17, alt: 'La Sinaise' },
+    { src: photo18, alt: 'La Sinaise' },
   ];
 
   return (

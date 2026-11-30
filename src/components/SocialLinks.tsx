@@ -17,6 +17,7 @@ const FacebookIcon = () => (
 );
 
 const platforms = [
+  { name: 'Leboncoin', icon: Calendar, color: 'from-[#EC5A13] to-[#F78B3D]', url: 'https://www.leboncoin.fr/ad/locations_saisonnieres/2895306388', description: 'Réservez votre séjour.' },
   { name: 'Booking.com', icon: Calendar, color: 'from-[#003580] to-[#0071c2]', url: 'https://www.booking.com/hotel/fr/la-sinaise.fr.html?aid=311089&label=la-sinaise-_EPpR6FxHVtlvbCs1PV1PwS761297144797%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2469640465919%3Alp9196488%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBV7ahOy8HtCLg&sid=67131db3e28f07b36211e31569f3f7ff&dest_id=-1419088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1778929251&srpvid=17e24c302ca60352&type=total&ucfs=1&', description: 'Réservez votre séjour.' },
   { name: 'Instagram', icon: InstagramIcon, color: 'from-[#833AB4] via-[#FD1D1D] to-[#F77737]', url: 'https://www.instagram.com/la.sinaise/', description: 'Découvrez La Sinaise en images.' },
   { name: 'Facebook', icon: FacebookIcon, color: 'from-[#1877F2] to-[#0C63D4]', url: 'https://www.facebook.com/people/La-sinaise/61568416358130/', description: 'Suivez nos actualités.' },
@@ -24,7 +25,8 @@ const platforms = [
 
 const contacts = [
   { icon: Mail, label: 'Email', value: 'contact@lasinaise.fr', href: 'mailto:contact@lasinaise.fr', external: false },
-  { icon: Phone, label: 'Téléphone', value: '+33 (0) 1 23 45 67 89', href: 'tel:+33123456789', external: false },
+  { icon: Phone, label: 'Téléphone', value: '06 59 57 72 47', href: 'tel:+33659577247', external: false },
+  { icon: Phone, label: 'Téléphone', value: '06 31 68 58 08', href: 'tel:+33631685808', external: false },
   {
     icon: MapPin,
     label: 'Adresse',
@@ -46,7 +48,7 @@ const contacts = [
           <p>Contactez-nous pour connaître les disponibilités et organiser votre séjour.</p>
         </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {contacts.map((contact, index) => (
             <motion.a
               key={contact.label}
@@ -70,7 +72,7 @@ const contacts = [
 
         <h3 className="text-3xl text-[#1F3A1F] text-center mb-10">Retrouvez-nous également sur les réseaux sociaux</h3>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {platforms.map((platform, index) => (
             <motion.a
               key={index}

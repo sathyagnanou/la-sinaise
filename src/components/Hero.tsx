@@ -38,14 +38,14 @@ export function Hero() {
           {/* Booking Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 sm:mb-16">
             <motion.a
-              href="https://www.booking.com/hotel/fr/la-sinaise.fr.html?aid=311089&label=la-sinaise-_EPpR6FxHVtlvbCs1PV1PwS761297144797%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-2469640465919%3Alp9196488%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YVujEjbMrKBV7ahOy8HtCLg&sid=67131db3e28f07b36211e31569f3f7ff&dest_id=-1419088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1778929251&srpvid=17e24c302ca60352&type=total&ucfs=1&"
+              href="https://www.leboncoin.fr/ad/locations_saisonnieres/2895306388"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="px-6 sm:px-8 py-3 sm:py-4 bg-[#69B53F] text-white rounded-full inline-flex items-center justify-center gap-2 transition-all shadow-xl hover:shadow-2xl"
             >
-              <span className="text-lg">Réserver sur Booking.com</span>
+              <span className="text-lg">Réserver sur leboncoin</span>
             </motion.a>
           </div>
 
