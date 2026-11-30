@@ -1,19 +1,23 @@
 import { motion } from 'motion/react';
 import { Waves, Wifi, UtensilsCrossed, Car, Snowflake } from 'lucide-react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
 import photo14 from '../assets/photo14.jpeg';
+import photo2 from '../assets/photo2.jpg';
 
 export function Hero() {
   return (
     <div className="relative min-h-[100svh] md:min-h-0 md:h-[70vh] md:min-h-[600px] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <ImageWithFallback
-          src={photo14}
-          alt="Le gîte La Sinaise à Châteaumeillant"
-          className="w-full h-full object-cover object-[68%_50%] md:object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1F3A1F]/60 via-[#1F3A1F]/30 to-[#1F3A1F]/70 md:from-[#1F3A1F]/30 md:via-transparent md:to-[#1F3A1F]/50"></div>
+        {/* Photo verticale (piscine) sur téléphone, photo paysage sur tablette et ordinateur */}
+        <picture>
+          <source media="(min-width: 768px)" srcSet={photo14} />
+          <img
+            src={photo2}
+            alt="Le gîte La Sinaise à Châteaumeillant"
+            className="w-full h-full object-cover object-center"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/50 md:from-[#1F3A1F]/30 md:via-transparent md:to-[#1F3A1F]/50"></div>
       </div>
 
       {/* Content */}
