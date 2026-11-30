@@ -37,7 +37,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="flex flex-col items-center text-center p-6 rounded-2xl bg-[#F7F6F2]"
+              className="flex flex-col items-center text-center p-6 rounded-2xl bg-[#F7F6F2] last:col-span-2 sm:last:col-span-1"
             >
               <div className="w-14 h-14 rounded-full bg-[#69B53F]/10 flex items-center justify-center mb-3">
                 <stat.icon className="w-7 h-7 text-[#69B53F]" />

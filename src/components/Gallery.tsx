@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import Masonry from 'react-responsive-masonry';
+import Masonry, { ResponsiveMasonry } from 'react-responsive-masonry';
 import { SectionHeading } from './SectionHeading';
 
 // 👇 Import each of your images here (rename to match your actual filenames)
@@ -44,15 +44,19 @@ export function Gallery() {
           </p>
         </SectionHeading>
 
-        <Masonry columnsCount={3} gutter="16px">
+        <ResponsiveMasonry
+          columnsCountBreakPoints={{ 0: 2, 1024: 3 }}
+          gutterBreakPoints={{ 0: 10, 640: 16 }}
+        >
+        <Masonry>
           {images.map((image, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.1 }}
               viewport={{ once: true }}
-              className="overflow-hidden rounded-3xl shadow-lg hover:shadow-2xl transition-shadow cursor-pointer"
+              className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-lg hover:shadow-2xl transition-shadow cursor-pointer"
               whileHover={{ y: -5 }}
             >
               <img
@@ -63,6 +67,7 @@ export function Gallery() {
             </motion.div>
           ))}
         </Masonry>
+        </ResponsiveMasonry>
       </div>
     </section>
   );
