@@ -17,7 +17,7 @@ export function Hero() {
             className="w-full h-full object-cover object-center"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/50 md:from-[#1F3A1F]/30 md:via-transparent md:to-[#1F3A1F]/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/5 to-black/20 md:from-[#1F3A1F]/30 md:via-transparent md:to-[#1F3A1F]/50"></div>
       </div>
 
       {/* Content */}
