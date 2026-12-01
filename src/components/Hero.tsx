@@ -49,7 +49,7 @@ export function Hero() {
               whileTap={{ scale: 0.95 }}
               className="px-6 sm:px-8 py-3 sm:py-4 bg-[#69B53F] text-white rounded-full inline-flex items-center justify-center gap-2 transition-all shadow-xl hover:shadow-2xl"
             >
-              <span className="text-lg">Réserver sur leboncoin</span>
+              <span className="text-lg">Réserver dès maintenant !</span>
             </motion.a>
           </div>
 
