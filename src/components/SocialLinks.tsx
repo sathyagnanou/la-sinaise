@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Calendar, Mail, Phone, MapPin } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function SocialLinks() {
 
@@ -29,7 +30,7 @@ const contacts = [
     icon: Phone,
     label: 'Téléphone',
     links: [
-      { value: '06 59 57 72 47', href: 'tel:+33659577247' },
+      { value: '06 59 57 72 47', href: 'tel:+33659577247', whatsapp: 'https://wa.me/33659577247' },
       { value: '06 31 68 58 08', href: 'tel:+33631685808' },
     ],
   },
@@ -73,15 +74,28 @@ const contacts = [
               </div>
               <div className="text-sm uppercase tracking-wider text-[#1F3A1F]/50 mb-1">{contact.label}</div>
               {contact.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target={'external' in link ? '_blank' : undefined}
-                  rel={'external' in link ? 'noopener noreferrer' : undefined}
-                  className="text-[#1F3A1F] hover:text-[#69B53F] transition-colors"
-                >
-                  {link.value}
-                </a>
+                <div key={link.href} className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-0.5">
+                  <a
+                    href={link.href}
+                    target={'external' in link ? '_blank' : undefined}
+                    rel={'external' in link ? 'noopener noreferrer' : undefined}
+                    className="text-[#1F3A1F] hover:text-[#69B53F] transition-colors"
+                  >
+                    {link.value}
+                  </a>
+                  {'whatsapp' in link && (
+                    <a
+                      href={link.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Écrire sur WhatsApp au ${link.value}`}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#25D366] text-white text-sm hover:bg-[#1DA851] transition-colors"
+                    >
+                      <WhatsAppIcon />
+                      WhatsApp
+                    </a>
+                  )}
+                </div>
               ))}
             </motion.div>
           ))}

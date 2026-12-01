@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Footer() {
   return (
@@ -44,7 +45,18 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#69B53F] flex-shrink-0 mt-0.5" />
                 <span className="text-white/70">
-                  <a href="tel:+33659577247" className="block hover:text-white transition-colors">06 59 57 72 47</a>
+                  <span className="flex items-center gap-2">
+                    <a href="tel:+33659577247" className="hover:text-white transition-colors">06 59 57 72 47</a>
+                    <a
+                      href="https://wa.me/33659577247"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Écrire sur WhatsApp au 06 59 57 72 47"
+                      className="text-[#25D366] hover:text-white transition-colors"
+                    >
+                      <WhatsAppIcon />
+                    </a>
+                  </span>
                   <a href="tel:+33631685808" className="block hover:text-white transition-colors">06 31 68 58 08</a>
                 </span>
               </li>
