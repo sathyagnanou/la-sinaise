@@ -1,20 +1,20 @@
 import { motion } from 'motion/react';
 import { Waves, Wifi, UtensilsCrossed, Car, Snowflake } from 'lucide-react';
 import photo14 from '../assets/photo14.jpeg';
-import photo2 from '../assets/photo2.jpg';
+import heroMobile from '../assets/hero.jpg';
 
 export function Hero() {
   return (
     <div className="relative min-h-[100svh] md:min-h-0 md:h-[70vh] md:min-h-[600px] overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
-        {/* Photo verticale (piscine) sur téléphone, photo paysage sur tablette et ordinateur */}
+        {/* hero.jpg sur téléphone, photo14 sur tablette et ordinateur */}
         <picture>
           <source media="(min-width: 768px)" srcSet={photo14} />
           <img
-            src={photo2}
+            src={heroMobile}
             alt="Le gîte La Sinaise à Châteaumeillant"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[72%_50%] md:object-center"
           />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/5 to-black/20 md:from-[#1F3A1F]/30 md:via-transparent md:to-[#1F3A1F]/50"></div>
@@ -29,13 +29,13 @@ export function Hero() {
           className="max-w-4xl"
         >
           <h1
-            className="text-4xl sm:text-6xl lg:text-7xl text-white mb-3 sm:mb-4 tracking-wide drop-shadow-lg"
+            className="text-4xl sm:text-6xl lg:text-7xl text-white mb-3 sm:mb-4 tracking-wide [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_12px_rgb(0_0_0/0.6)]"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             LA SINAISE
           </h1>
-          <p className="text-xl sm:text-3xl text-white mb-3 sm:mb-4 drop-shadow-md">Votre maison de campagne au cœur du Berry</p>
-          <p className="text-base sm:text-xl text-white/90 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed drop-shadow-md">
+          <p className="text-xl sm:text-3xl text-white mb-3 sm:mb-4 [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_12px_rgb(0_0_0/0.6)]">Votre maison de campagne au cœur du Berry</p>
+          <p className="text-base sm:text-xl text-white mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_12px_rgb(0_0_0/0.6)]">
             Un lieu pour se retrouver, célébrer, partager et profiter de la douceur de vivre à la campagne.
           </p>
 
@@ -71,7 +71,7 @@ export function Hero() {
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
                   <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
-                <span className="text-xs sm:text-sm">{label}</span>
+                <span className="text-xs sm:text-sm [text-shadow:0_1px_3px_rgb(0_0_0/0.8),0_2px_12px_rgb(0_0_0/0.6)]">{label}</span>
               </div>
             ))}
           </motion.div>
