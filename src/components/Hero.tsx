@@ -42,7 +42,7 @@ export function Hero() {
           {/* Booking Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10 sm:mb-16">
             <motion.a
-              href="https://www.leboncoin.fr/ad/locations_saisonnieres/2895306388"
+              href="https://wa.me/33659577247"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
