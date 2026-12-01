@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import logo from '../assets/logo.jpg';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -48,6 +49,7 @@ export function Header() {
             />
           </motion.a>
 
+          <div className="flex items-center gap-3 xl:gap-5">
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-6">
             {navLinks.map((link, index) => (
@@ -66,7 +68,7 @@ export function Header() {
               </motion.a>
             ))}
             <motion.a
-              href="https://wa.me/33659577247"
+              href="https://www.leboncoin.fr/ad/locations_saisonnieres/2895306388"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: -10 }}
@@ -78,6 +80,22 @@ export function Header() {
             </motion.a>
           </nav>
 
+          {/* WhatsApp */}
+          <motion.a
+            href="https://wa.me/33659577247"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Nous écrire sur WhatsApp"
+            title="Nous écrire sur WhatsApp"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.6 }}
+            whileHover={{ scale: 1.08 }}
+            className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-md hover:bg-[#1DA851] transition-colors flex-shrink-0"
+          >
+            <WhatsAppIcon className="w-5 h-5" />
+          </motion.a>
+
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -87,6 +105,7 @@ export function Header() {
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          </div>
         </div>
       </div>
 
@@ -111,7 +130,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="https://wa.me/33659577247"
+              href="https://www.leboncoin.fr/ad/locations_saisonnieres/2895306388"
               target="_blank"
               rel="noopener noreferrer"
               className="block px-6 py-2 bg-[#69B53F] text-white rounded-full text-center hover:bg-[#1F3A1F] transition-colors"
