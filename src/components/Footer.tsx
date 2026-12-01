@@ -37,7 +37,9 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#69B53F] flex-shrink-0 mt-0.5" />
-                <span className="text-white/70">contact@lasinaise.fr</span>
+                <a href="mailto:reservationslasinaise@gmail.com" className="text-white/70 hover:text-white transition-colors break-all">
+                  reservationslasinaise@gmail.com
+                </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#69B53F] flex-shrink-0 mt-0.5" />

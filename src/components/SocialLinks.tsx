@@ -24,7 +24,7 @@ const platforms = [
 ];
 
 const contacts = [
-  { icon: Mail, label: 'Email', links: [{ value: 'contact@lasinaise.fr', href: 'mailto:contact@lasinaise.fr' }] },
+  { icon: Mail, label: 'Email', links: [{ value: 'reservationslasinaise@gmail.com', href: 'mailto:reservationslasinaise@gmail.com' }] },
   {
     icon: Phone,
     label: 'Téléphone',
