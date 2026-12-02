@@ -62,7 +62,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#69B53F] flex-shrink-0 mt-0.5" />
-                <span className="text-white/70">8 Rue Bazannerie, 18370 Châteaumeillant, France</span>
+                <span className="text-white/70">18 Rue Bazannerie, 18370 Châteaumeillant, France</span>
               </li>
             </ul>
           </motion.div>

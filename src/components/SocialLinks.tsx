@@ -39,7 +39,7 @@ const contacts = [
     label: 'Adresse',
     links: [
       {
-        value: '8 Rue Bazannerie, 18370 Châteaumeillant, France',
+        value: '18 Rue Bazannerie, 18370 Châteaumeillant, France',
         href: 'https://www.google.com/maps/search/?api=1&query=8+Rue+Bazannerie+18370+Ch%C3%A2teaumeillant',
         external: true,
       },
